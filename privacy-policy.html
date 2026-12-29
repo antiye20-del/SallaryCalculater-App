@@ -52,10 +52,32 @@
 
     <h2>1. Local Storage &amp; No Account Required</h2>
     <p>
-      Our apps do not require user registration or login accounts. Calculations, overtime logs,
-      and app preferences are stored locally on your device. We do not operate a backend server
-      that collects or sells your personal salary or meal records.
+      Our applications do not require user registration, login accounts, or cloud synchronization.
+      In <strong>Salary Calculator</strong> (<code>com.kiyasoft.salarycalculator</code>), the app uses
+      your device's private internal storage exclusively for offline data persistence via a local
+      SQLite database (<code>overtime.db</code>):
     </p>
+    <ul>
+      <li>
+        <strong>Saving Overtime Records:</strong> When you enter daily overtime hours in the
+        <em>Add Overtime Records</em> dialog across the four rate categories (Day 1.5x, Night 1.75x,
+        Sunday 2.0x, and Public Holiday 2.5x) tied to specific dates, those entries are saved locally
+        in the <code>overtime_records</code> table.
+      </li>
+      <li>
+        <strong>Offline History, Filtering &amp; Aggregation:</strong> Local SQLite storage lets you
+        browse paginated overtime history, filter records by date range, and calculate total overtime
+        sums completely offline.
+      </li>
+      <li>
+        <strong>Strict Device-Only Privacy &amp; Deletion:</strong> All records stored in
+        <code>overtime.db</code> (as well as local preferences in <strong>Bahiran Meal</strong>)
+        remain strictly on your device. We do not operate a backend server and never transmit,
+        upload, or share your salary, overtime, or meal records externally. You can permanently
+        delete all locally stored records at any time by clearing the app's storage in Android
+        Settings or uninstalling the app.
+      </li>
+    </ul>
 
     <h2>2. Advertising (Google AdMob)</h2>
     <p>
